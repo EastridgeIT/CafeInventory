@@ -1,16 +1,24 @@
 # Changelog
 
-All notable changes to Cafe Inventory. Format: `knowledge/conventions/changelog-and-releases.md`.
+All notable changes to Cafe Inventory, one entry per release: `## v<version> — build <build> — <ISO-8601 UTC>`, grouped by change type, each line tagged with a category (F-REL-009).
 
-Product version: `MAJOR.MINOR.PATCH.CORRECTION` (MAJOR `0` until `1.0` is declared).
-Build stamp: `YYMM###` (year, month, build # within that month). Each entry carries an ISO-8601 UTC timestamp.
+Product version: `MAJOR.MINOR.PATCH.CORRECTION`, written without trailing zero parts (`0.1.0.0` is v0.1); MAJOR `0` until `1.0` is declared.
+Build: `YYMM` plus a four-digit sequence (`26110001`). Builds before November 2026 had three digits (`2610001` to `2610007`).
 
 Change types: **Added · Changed · Fixed · Removed · Deprecated · Security**.
 Category tags: `UX · Frontend · Backend · Database · API · Integrations · Design-System · Docs · Security · Performance · Infra`.
 
 ---
 
-## Unreleased
+## v0.1 — build 26110001 — 2026-11-13T17:40:00Z
+
+### Changed
+- [Docs] Moved onto FORGE Studio: knowledge in FORGE's layout (router, Tier 2, areas, ADRs, decision log), FORGE's canon kit in `tools/canon/`, and the old process files (PM and seat coordination, session scripts, templates, conventions) removed.
+- [Infra] Builds and versions follow FORGE's gateway: `build-info.json` is the one source, builds have four digits, and every release gets release notes and the staleness check.
+
+---
+
+## Earlier work (before build 26110001)
 
 ### Added
 - [Docs] Governance & knowledge canon scaffolded: router `CLAUDE.md`, `knowledge/` (conventions, templates), `Initiatives-Open.md` / `Initiatives-Complete.md`, and this changelog.
@@ -37,5 +45,3 @@ Category tags: `UX · Frontend · Backend · Database · API · Integrations · 
 - [UX] Typeface chosen: Public Sans (self-hosted).
 - [UX] Layout prototype gains a typeface switcher (nine fonts).
 - [Docs] Design: per-item "Reset this count" (void, excluded from all calculations; Admin-only audit trace).
-
-> The first software build will be tagged **`v0.1.0.0`** when application code lands — declared by the user.

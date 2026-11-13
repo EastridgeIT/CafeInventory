@@ -1,7 +1,14 @@
+---
+status: active
+read-when: Revisiting how volunteers sign in.
+related: [README.md]
+updated: 2026-11-13
+---
+
 # ADR 0004 — Volunteer login: pre-created users with a 4–8 digit PIN
 
 **Status:** Accepted · 2026-10-06
-**Related:** `knowledge/architecture/auth-and-users.md`, `0003-stack.md`
+**Related:** `knowledge/areas/auth-and-users.md`, `0003-stack.md`
 
 ## Context
 Volunteers must sign in with near-zero friction (feature test: ease of use drives adoption). The user (admin) will **pre-create every user** and assign each a 4–8 digit PIN **based on their Toast POS login**. There is no self sign-up, no email, and no passwords. The app is on the public internet, and a 4-digit PIN has only 10,000 possibilities.

@@ -1,4 +1,4 @@
--- Users, sessions and login throttling. Design: knowledge/architecture/auth-and-users.md, ADR-0004.
+-- Users, sessions and login throttling. Design: knowledge/areas/auth-and-users.md, ADR-0004.
 -- IDs are ULIDs (opaque text). Timestamps are ISO-8601 UTC text.
 
 CREATE TABLE user (

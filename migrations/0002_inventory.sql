@@ -1,4 +1,4 @@
--- Items, places, vendors, counts, purchases. Design: knowledge/architecture/stock-counting.md.
+-- Items, places, vendors, counts, purchases. Design: knowledge/areas/stock-counting.md.
 
 CREATE TABLE location (
   id         TEXT PRIMARY KEY,

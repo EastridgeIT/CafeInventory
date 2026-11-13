@@ -1,0 +1,1 @@
+# One "<glob>  <reason>" per line. Paths listed here skip the default guard patterns (never the strict ones).

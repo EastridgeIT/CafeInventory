@@ -1,4 +1,4 @@
-/* Mobile-first (ADR-0003, knowledge/architecture/ui-design.md). Option A "Guided card" look, Public Sans. */
+/* Mobile-first (ADR-0003, knowledge/design-rules.md). Option A "Guided card" look, Public Sans. */
 :root {
   --bg: #eef3f6;
   --surface: #ffffff;

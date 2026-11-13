@@ -73,7 +73,7 @@ function Shell() {
               <h2>Hello, {user.display_name}</h2>
               <section className="reminders" aria-labelledby="rem-h">
                 <h3 id="rem-h">Reminders</h3>
-                {/* Reminders appear here at their time (design: knowledge/architecture/reminders.md). None are built yet. */}
+                {/* Reminders appear here at their time (design: knowledge/areas/reminders.md). None are built yet. */}
                 <p className="none" role="status">No reminders due.</p>
               </section>
               {user.roles.length === 0 && <p className="muted">You don't have any roles yet. Ask an admin to give you one.</p>}

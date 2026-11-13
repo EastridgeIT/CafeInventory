@@ -1,0 +1,17 @@
+{
+  "language": {
+    "spelling": "en-US"
+  },
+  "canon": {
+    "tier2": [
+      "knowledge/how-we-build.md",
+      "knowledge/design-rules.md",
+      "knowledge/naming-lexicon.md"
+    ],
+    "frozen": [
+      "^migrations/",
+      "^data/",
+      "^worker/worker-configuration\\.d\\.ts$"
+    ]
+  }
+}
