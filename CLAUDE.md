@@ -23,18 +23,18 @@ A stock tracker for the Eastridge cafe. Volunteers record deliveries, usage, and
 
 **Tier 2: read before building**
 - [how-we-build.md](knowledge/how-we-build.md) — the stack, commands, where code lives, differences from FORGE's standard. READ WHEN: before writing, testing or releasing any code.
-- [design-rules.md](knowledge/design-rules.md) — chosen layout (option A), Public Sans, mobile-first rules, the main menu, Home and the reminder banner. READ WHEN: building or styling any screen.
-- [naming-lexicon.md](knowledge/naming-lexicon.md) — ubiquitous language; canonical object names. READ WHEN: naming anything in code, DB, API, or UI.
+- [design-rules.md](knowledge/design-rules.md) — chosen layout (option A), Public Sans, mobile-first rules, the main menu, Home and the reminder banner. READ WHEN: Building or restyling any screen; choosing fonts, colors, spacing, or layout patterns.
+- [naming-lexicon.md](knowledge/naming-lexicon.md) — ubiquitous language; canonical object names. READ WHEN: Naming anything in code, database, API, or UI.
 
 **Areas** (`knowledge/areas/`)
-- [hosting-and-deployment.md](knowledge/areas/hosting-and-deployment.md) — Cloudflare hosting at inventory.jammin.cafe, API token scope & storage. READ WHEN: deploying, configuring Cloudflare/DNS, or handling the API token.
-- [auth-and-users.md](knowledge/areas/auth-and-users.md) — PIN login, sessions, roles, user table. READ WHEN: touching login, sessions, users, roles, or permission checks.
-- [item-notes.md](knowledge/areas/item-notes.md) — notes on item cards: 12-hour edit window, admin Acknowledge, history (design). READ WHEN: building notes or the Admin Notes review.
-- [reminders.md](knowledge/areas/reminders.md) — time-based one-time/recurring reminders for whoever is using the app that day (design). READ WHEN: building reminders or the Home screen.
-- [scheduling-and-notifications.md](knowledge/areas/scheduling-and-notifications.md) — scheduling people for inventory, alerts, emailed scoped login link, cron (design). READ WHEN: touching scheduling, notifications, emails, or magic links.
-- [stock-counting.md](knowledge/areas/stock-counting.md) — items, locations, vendors, Quick Inventory, counts, shopping lists (draft). READ WHEN: building items, locations, vendors, counts, current-stock or shopping-list logic.
+- [hosting-and-deployment.md](knowledge/areas/hosting-and-deployment.md) — Cloudflare hosting at inventory.jammin.cafe, API token scope & storage. READ WHEN: Deploying, configuring Cloudflare, touching DNS for inventory.jammin.cafe, or handling the Cloudflare API token.
+- [auth-and-users.md](knowledge/areas/auth-and-users.md) — PIN login, sessions, roles, user table. READ WHEN: Implementing or changing login, sessions, users, roles, PINs, or anything that checks who is signed in.
+- [item-notes.md](knowledge/areas/item-notes.md) — notes on item cards: 12-hour edit window, admin Acknowledge, history (design). READ WHEN: Building or changing notes on item cards, the Admin Notes review screen, or anything about note lifetime, locking, editing, or history.
+- [reminders.md](knowledge/areas/reminders.md) — time-based one-time/recurring reminders for whoever is using the app that day (design). READ WHEN: Building or changing reminders (one-time or recurring tasks shown on Home), their completion, or the Admin Reminders screen.
+- [scheduling-and-notifications.md](knowledge/areas/scheduling-and-notifications.md) — scheduling people for inventory, alerts, emailed scoped login link, cron (design). READ WHEN: Building or changing scheduled inventories, reminder emails, in-app alerts, the emailed one-tap link, or the cron job that sends them.
+- [stock-counting.md](knowledge/areas/stock-counting.md) — items, locations, vendors, Quick Inventory, counts, shopping lists (draft). READ WHEN: Designing or building items, locations, the Quick Inventory screen, stock counts, or "current stock" calculations.
 
 **Decisions**
-- [decisions/README.md](knowledge/decisions/README.md) — the ADRs (Cloudflare, the stack, PIN login, roles, scheduled counts). READ WHEN: revisiting *why* a foundational choice was made.
-- [decisions/log.md](knowledge/decisions/log.md) — the decision log (D-NN). READ WHEN: someone says "we agreed this" or a decision needs recording.
-- [rules/README.md](knowledge/rules/README.md) — the rules index. READ WHEN: looking for, adding or retiring a rule.
+- [decisions/README.md](knowledge/decisions/README.md) — the ADRs (Cloudflare, the stack, PIN login, roles, scheduled counts). READ WHEN: Questioning why a foundational choice was made, or recording one.
+- [decisions/log.md](knowledge/decisions/log.md) — the decision log (D-NN). READ WHEN: Asking why a product decision was made, or recording one.
+- [rules/README.md](knowledge/rules/README.md) — the rules index. READ WHEN: Looking for a rule, or adding, changing or retiring one.
