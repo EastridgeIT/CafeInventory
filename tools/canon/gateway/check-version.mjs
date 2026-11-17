@@ -19,7 +19,7 @@ export function verdict(files, base, head, cfg) {
     return e.message
   }
   const problems = []
-  if (compareBuilds(head.build, base.build) <= 0) problems.push(`build is ${head.build}, not above ${base.build}`)
+  if (compareBuilds(head.build, base.build, opts) <= 0) problems.push(`build is ${head.build}, not above ${base.build}`)
   if (compareVersions(head.version, base.version, opts) <= 0)
     problems.push(`version is ${showVersion(head.version, opts)}, not above ${showVersion(base.version, opts)}`)
   return problems.length ? problems.join('; ') : null

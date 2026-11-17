@@ -25,7 +25,7 @@ export function levelOf(messages) {
 
 /** The next numbers: { info, level, skipped }. `was` and `now` are build-info objects (`was` null without a base). */
 export function next({ level, messages = [], was, now, date = new Date(), opts = {} }) {
-  if (was && !level && compareBuilds(now.build, was.build) > 0 && compareVersions(now.version, was.version, opts) > 0)
+  if (was && !level && compareBuilds(now.build, was.build, opts) > 0 && compareVersions(now.version, was.version, opts) > 0)
     return { info: now, level: null, skipped: true }
   const chosen = level ?? levelOf(messages)
   const from = was ?? now

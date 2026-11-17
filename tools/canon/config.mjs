@@ -47,10 +47,10 @@ export const DEFAULTS = {
   },
   gateway: {
     buildFile: 'build-info.json',
-    versionParts: 4,
+    versionParts: 3, // MAJOR.MINOR.PATCH (canon F-REL-001, Matt 2026-11-17); a product sets 4 only by a recorded decision
     buildDigits: 4,
     changelog: 'CHANGELOG.md',
-    changelogHeading: '^## v(?<version>\\d+(?:\\.\\d+){1,3}) — build (?<build>\\d+) — (?<date>\\d{4}-\\d{2}-\\d{2}T[\\d:.]+Z)\\s*$',
+    changelogHeading: '^## v(?<version>\\d+(?:\\.\\d+){1,3}) — build (?<build>\\d{2}[A-L]?\\d+) — (?<date>\\d{4}-\\d{2}-\\d{2}T[\\d:.]+Z)\\s*$',
     changeTypes: ['Added', 'Changed', 'Fixed', 'Removed', 'Deprecated', 'Security'],
     categories: ['UX', 'Frontend', 'Backend', 'Database', 'API', 'Integrations', 'Design-System', 'Docs', 'Security', 'Performance', 'Infra'],
     releasePaths: null, // list of globs; null = everything except knowledge/**, docs/**, *.md

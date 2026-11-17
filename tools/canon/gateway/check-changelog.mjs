@@ -25,7 +25,11 @@ export function changelogProblems(text, version, build, cfg) {
   if (at < 0) return [`${g.changelog} has no entry for v${shown} build ${build} (expected "## v${shown} — build ${build} — <ISO-8601 UTC date>")`]
   const problems = []
   const { groups } = heading.exec(lines[at])
-  if (groups.version !== shown) problems.push(`entry header writes v${groups.version}; write the version without trailing .0 parts: v${shown}`)
+  // an entry written for a version in the earlier four parts (as build-info.json still holds it) stands as written: it was right when it
+  // was released (TIDE, 2026-11-17: v0.27.2.22 is not rewritten as v0.27.24)
+  const asStored = String(version).split('.').length > (g.versionParts ?? 3) && groups.version === showVersion(version, { ...g, versionParts: 4 })
+  if (groups.version !== shown && !asStored)
+    problems.push(`entry header writes v${groups.version}; write the version without trailing .0 parts: v${shown}`)
   try {
     parseBuild(groups.build, g)
   } catch (e) {
