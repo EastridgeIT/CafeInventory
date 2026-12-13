@@ -1,13 +1,13 @@
 ---
 status: active
 read-when: Before writing, testing or releasing any code.
-related: [design-rules.md, naming-lexicon.md, areas/hosting-and-deployment.md, decisions/0003-stack.md, rules/README.md]
+related: [design-rules.md, naming-lexicon.md, areas/hosting-and-deployment.md, ../decisions/0003-stack.md, register/README.md]
 updated: 2026-11-13
 ---
 
 # How we build
 
-How Cafe Inventory's code is written, tested and released. The shared standard is FORGE's `F-BLD` rules; this file holds the
+How Cafe Inventory's code is written, tested and released. The shared standard is the owner's `F-BLD` rules (the canon); this file holds the
 stack, the commands, where code lives and what this product does differently.
 
 ## Stack (ADR-0003)
@@ -43,7 +43,7 @@ Production deploys and secrets are in `areas/hosting-and-deployment.md`.
 | `test/` | Vitest tests |
 | `design/` | HTML mockups of record (layout options, shelf map, stock flows, reminders) |
 
-## Differences from FORGE's standard
+## Differences from the owner's canon
 
-- Build numbers, versions, the changelog and release notes follow FORGE's gateway (`F-REL`), with no override (decision log D-01, D-02).
+- Build numbers, versions, the changelog and release notes follow the canon's release gateway (`F-REL`), with no override (decision log D-01, D-02).
 - Styling is one global `src/styles.css` on CSS variables (`--font-ui`, `--control-h`), not yet the token package and CSS Modules of `F-DES-001` to `F-DES-016`. The token lint's findings are recorded in `tools/tokens-baseline.json` and only shrink.

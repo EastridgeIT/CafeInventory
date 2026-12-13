@@ -3,15 +3,22 @@
     "spelling": "en-US"
   },
   "canon": {
+    "dirs": ["docs/rules", "docs/decisions"],
+    "router": "AGENTS.md",
+    "areaDir": "docs/rules/areas/",
     "tier2": [
-      "knowledge/how-we-build.md",
-      "knowledge/design-rules.md",
-      "knowledge/naming-lexicon.md"
+      "docs/rules/how-we-build.md",
+      "docs/rules/design-rules.md",
+      "docs/rules/naming-lexicon.md"
     ],
     "frozen": [
       "^migrations/",
       "^data/",
       "^worker/worker-configuration\\.d\\.ts$"
     ]
+  },
+  "rules": {
+    "dir": "docs/rules/register",
+    "areaDir": "docs/rules/areas"
   }
 }

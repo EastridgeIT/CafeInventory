@@ -1,7 +1,7 @@
 ---
 status: proposed
 read-when: Building or changing scheduled inventories, reminder emails, in-app alerts, the emailed one-tap link, or the cron job that sends them.
-related: [auth-and-users.md, stock-counting.md, ../decisions/0006-scheduled-counts-and-magic-links.md]
+related: [auth-and-users.md, stock-counting.md, ../../decisions/0006-scheduled-counts-and-magic-links.md]
 updated: 2026-10-06
 ---
 
@@ -64,4 +64,4 @@ Decided (user, 2026-10-06): the link works only on the scheduled day, repeatedly
 - **Plan:** SMTP2GO free plan (about 1,000 emails/month, about 200/day; 25/hour until the sender domain is verified). Expected volume is far below that.
 - **Integration:** the Worker calls SMTP2GO's **HTTPS API** (a Worker can't use SMTP directly) with the API key as the Worker secret `SMTP2GO_API_KEY`, through the single `sendEmail()` adapter. Confirm the exact endpoint and fields in SMTP2GO's API docs when building.
 - **Sender domain:** verify `jammin.cafe` in SMTP2GO; it supplies a few DNS records (DKIM and return-path CNAMEs, DNS only, not proxied). The Cloudflare API token already has DNS Edit on that zone, so they can be added without the dashboard. Sender `Cafe Inventory <inventory@jammin.cafe>`.
-- **What the user does:** create the SMTP2GO account, add the sender domain (copy its DNS records to Claude or let Claude read them), create an API key limited to sending, and store it in `.dev.vars` without pasting it into chat. Then Claude uploads it as the secret.
+- **What the user does:** create the SMTP2GO account, add the sender domain (read its DNS records and add them to the zone), create an API key limited to sending, and store it in `.dev.vars` without pasting it into chat. Then upload it as the Worker secret.

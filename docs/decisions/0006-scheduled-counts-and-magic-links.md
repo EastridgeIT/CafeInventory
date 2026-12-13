@@ -8,7 +8,7 @@ updated: 2026-11-13
 # ADR 0006 — Scheduled counts with emailed, scoped one-tap links
 
 **Status:** Accepted · 2026-10-06 (provider: SMTP2GO)
-**Related:** `knowledge/areas/scheduling-and-notifications.md`, `0004-pin-login.md`, `0005-cumulative-roles.md`
+**Related:** `docs/rules/areas/scheduling-and-notifications.md`, `0004-pin-login.md`, `0005-cumulative-roles.md`
 
 ## Context
 The user wants people scheduled for inventory at a specific time, with alerts and emails whose link opens Quick Inventory without signing in. People sign in with a PIN that is also their Toast PIN (ADR-0004), so a way to start counting without typing it has real value, but an emailed login link is a credential that sits in a mailbox.

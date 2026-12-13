@@ -1,4 +1,4 @@
-# Secrets — never commit (see knowledge/areas/hosting-and-deployment.md)
+# Secrets — never commit (see docs/rules/areas/hosting-and-deployment.md)
 .envrc
 .dev.vars
 .dev.vars.*
@@ -10,8 +10,3 @@ node_modules/
 .wrangler/
 dist/
 
-# Personal Claude Code settings
-.claude/settings.local.json
-.notes/
-.preview/
-.notes

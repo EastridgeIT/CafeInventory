@@ -1,7 +1,7 @@
 ---
 status: active
 read-when: Implementing or changing login, sessions, users, roles, PINs, or anything that checks who is signed in.
-related: [../decisions/0004-pin-login.md, ../naming-lexicon.md]
+related: [../../decisions/0004-pin-login.md, ../naming-lexicon.md]
 updated: 2026-10-06
 ---
 

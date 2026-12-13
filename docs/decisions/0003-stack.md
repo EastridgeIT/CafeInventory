@@ -8,7 +8,7 @@ updated: 2026-11-13
 # ADR 0003 — Application stack: one Cloudflare Worker, Hono + React, D1
 
 **Status:** Accepted · 2026-10-06
-**Related:** `0002-host-on-cloudflare.md`, `0004-pin-login.md`, `knowledge/areas/hosting-and-deployment.md`
+**Related:** `0002-host-on-cloudflare.md`, `0004-pin-login.md`, `docs/rules/areas/hosting-and-deployment.md`
 
 ## Context
 Cafe Inventory runs on Cloudflare (ADR-0002). Volunteers mostly use phones at the counter or in the stockroom; the Cafe Manager also works at a desktop (reorder lists, reports). The UI must be **mobile-first but clean on desktop**. Volunteer count is small, and data is relational (items, counts, deliveries, users). Few dependencies and low upkeep matter more than raw flexibility.

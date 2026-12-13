@@ -1,13 +1,13 @@
 ---
 status: active
 read-when: Building or restyling any screen; choosing fonts, colors, spacing, or layout patterns.
-related: [areas/stock-counting.md, naming-lexicon.md, decisions/0003-stack.md, how-we-build.md]
+related: [areas/stock-counting.md, naming-lexicon.md, ../decisions/0003-stack.md, how-we-build.md]
 updated: 2026-11-13
 ---
 
 # Design rules
 
-How Cafe Inventory looks and behaves. These rules add to FORGE's design standard (`F-DES`) and cite its ids.
+How Cafe Inventory looks and behaves. These rules add to the owner's design standard (`F-DES`) and cite its ids.
 
 Prototype of record: `design/layout-options.html` (also a private artifact). Decisions are the user's, 2026-10-06.
 

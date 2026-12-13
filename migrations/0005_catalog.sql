@@ -1,5 +1,5 @@
 -- Catalog: item categories, variants (sizes/packages of one item), markout flag, draft status, backstock, and the Undelivered system place.
--- Design: knowledge/areas/stock-counting.md (Variants, Found stock, Markouts).
+-- Design: docs/rules/areas/stock-counting.md (Variants, Found stock, Markouts).
 ALTER TABLE item ADD COLUMN category TEXT;
 ALTER TABLE item ADD COLUMN ask_markout INTEGER NOT NULL DEFAULT 0 CHECK (ask_markout IN (0, 1));
 ALTER TABLE item ADD COLUMN needs_review INTEGER NOT NULL DEFAULT 0 CHECK (needs_review IN (0, 1));  -- draft: not in Quick Inventory until an Admin completes setup

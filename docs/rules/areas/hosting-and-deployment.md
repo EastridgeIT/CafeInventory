@@ -1,7 +1,7 @@
 ---
 status: active
 read-when: Deploying, configuring Cloudflare, touching DNS for inventory.jammin.cafe, or handling the Cloudflare API token.
-related: [../decisions/0002-host-on-cloudflare.md]
+related: [../../decisions/0002-host-on-cloudflare.md]
 updated: 2026-10-06
 ---
 

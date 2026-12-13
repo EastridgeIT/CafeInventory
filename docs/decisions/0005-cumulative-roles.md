@@ -8,7 +8,7 @@ updated: 2026-11-13
 # ADR 0005 — Stackable, cumulative roles instead of one role per user
 
 **Status:** Accepted · 2026-10-06
-**Related:** `0004-pin-login.md` (replaces its single-role model), `knowledge/areas/auth-and-users.md`
+**Related:** `0004-pin-login.md` (replaces its single-role model), `docs/rules/areas/auth-and-users.md`
 
 ## Context
 ADR-0004 gave each user one role (`volunteer`, `manager`, `admin`). New flows need finer, combinable abilities: counting from what is on hand, shopping (which *creates* stock), and administration. The same person often needs more than one (the Cafe Manager does all three), and a volunteer who also shops should not need a separate "super" role.

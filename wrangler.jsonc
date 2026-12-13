@@ -1,4 +1,4 @@
-// Cloudflare Worker config. Hosting decision: knowledge/decisions/0002-host-on-cloudflare.md
+// Cloudflare Worker config. Hosting decision: docs/decisions/0002-host-on-cloudflare.md
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cafe-inventory",

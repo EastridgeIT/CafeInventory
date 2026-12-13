@@ -8,14 +8,14 @@ A stock tracker for the Eastridge cafe. Volunteers record deliveries, usage, and
 
 Deployed at https://inventory.jammin.cafe. Sign-in, admin user management, the main menu, Admin > Items and Admin > Places are live, and the 66-item list is imported as drafts. Quick Inventory, counts, shopping lists, Check in and Rebalance are next.
 
-## How this repo is developed
+## Read and run
 
-AI-co-developed against a **containerized knowledge base**: a thin router (`CLAUDE.md`) plus small, on-demand docs.
+Start with [`AGENTS.md`](AGENTS.md): the vision, the rules that always apply and where to read next. Setting up a machine, running,
+checking and deploying are in [`docs/rules/develop-and-deploy.md`](docs/rules/develop-and-deploy.md).
 
 | Path | What |
 |---|---|
-| `CLAUDE.md` | Router: vision, knowledge index |
-| `knowledge/` | How we build, design rules, the naming lexicon |
-| `knowledge/areas/` | Per-area design and rules |
-| `knowledge/decisions/` | ADRs and the decision log: *why* each choice was made |
+| `AGENTS.md` | Read first: vision, rules that always apply, index |
+| `docs/rules/` | How we build, design rules, the naming lexicon; `areas/` holds per-area design and rules |
+| `docs/decisions/` | ADRs and the decision log: *why* each choice was made |
 | `CHANGELOG.md` | Every release, categorized |

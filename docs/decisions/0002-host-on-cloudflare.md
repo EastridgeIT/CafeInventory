@@ -8,7 +8,7 @@ updated: 2026-11-13
 # ADR 0002 — Host on Cloudflare at inventory.jammin.cafe
 
 **Status:** Accepted · 2026-10-06
-**Related:** `knowledge/areas/hosting-and-deployment.md`
+**Related:** `docs/rules/areas/hosting-and-deployment.md`
 
 ## Context
 The app needs a public home that volunteers can reach from their phones and that costs the cafe little or nothing to run. The `jammin.cafe` domain is already managed on Cloudflare.
@@ -23,5 +23,5 @@ Host Cafe Inventory on Cloudflare at `inventory.jammin.cafe`, deployed with `wra
 - (−) One more credential to manage and rotate.
 
 ## Alternatives considered
-- **Self-host on FORGE / a VM** — full control, but adds uptime, TLS and exposure work for a volunteer tool.
+- **Self-host on a VM** — full control, but adds uptime, TLS and exposure work for a volunteer tool.
 - **Other PaaS (Vercel, Netlify, Fly)** — viable, but the domain already lives on Cloudflare.

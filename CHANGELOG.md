@@ -13,15 +13,15 @@ Category tags: `UX · Frontend · Backend · Database · API · Integrations · 
 ## v0.1 — build 26110001 — 2026-11-13T17:40:00Z
 
 ### Changed
-- [Docs] Moved onto FORGE Studio: knowledge in FORGE's layout (router, Tier 2, areas, ADRs, decision log), FORGE's canon kit in `tools/canon/`, and the old process files (PM and seat coordination, session scripts, templates, conventions) removed.
-- [Infra] Builds and versions follow FORGE's gateway: `build-info.json` is the one source, builds have four digits, and every release gets release notes and the staleness check.
+- [Docs] Knowledge moved into the canon's layout (router, Tier 2, areas, ADRs, decision log), with the canon kit in `tools/canon/`, and the old process files (PM and seat coordination, session scripts, templates, conventions) removed.
+- [Infra] Builds and versions follow the canon's release gateway: `build-info.json` is the one source, builds have four digits, and every release gets release notes and the staleness check.
 
 ---
 
 ## Earlier work (before build 26110001)
 
 ### Added
-- [Docs] Governance & knowledge canon scaffolded: router `CLAUDE.md`, `knowledge/` (conventions, templates), `Initiatives-Open.md` / `Initiatives-Complete.md`, and this changelog.
+- [Docs] Governance & knowledge canon scaffolded: router file, knowledge folder (conventions, templates), `Initiatives-Open.md` / `Initiatives-Complete.md`, and this changelog.
 - [Infra] Hosting decision: Cloudflare at `inventory.jammin.cafe` (ADR-0002); scoped API-token setup documented; `.gitignore` excludes secrets.
 - [Docs] Accepted ADR-0003 (stack: Worker + Hono + React + D1) and ADR-0004 (PIN login); auth design doc; first lexicon terms.
 - [Infra] App scaffolded (Worker + Hono + React/Vite + D1, mobile-first PWA shell) and first deployed to `inventory.jammin.cafe`; `/api/health` checks the D1 binding. Build stamp `2610001`.
