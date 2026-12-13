@@ -24,7 +24,7 @@ A stock tracker for the Eastridge cafe. Volunteers record deliveries, usage, and
 ## Read when
 
 - **Setting up, running, checking and deploying it:** `docs/rules/develop-and-deploy.md` (a machine of your own, the database, every check, the release, the deploy and the credentials it needs by name).
-- **Standards for any product:** the owner's canon, cited here by `F-` and `M-` ids; the checks in `tools/canon/` enforce them.
+- **Standards for any product:** the owner's canon, cited here by `F-` and `M-` ids; its index is `canon/README.md` in https://github.com/brightmethods/FORGE.
 
 The files below are read on demand, not all at once.
 
