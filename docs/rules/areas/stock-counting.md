@@ -10,12 +10,14 @@ updated: 2026-10-06
 Source: the user's requirements, 2026-10-06. Feature test: easy for volunteers, timely for the Cafe Manager.
 
 ## Requirements (as stated)
+
 - Easy, guided, **1–2 tap** actions.
 - **Quick Inventory** is the volunteers' primary screen. It groups every item Kristyn (Cafe Manager) needs checked **by the place it will be found**.
 - An item can live in **several locations** (e.g. out in the cafe and in backstock in the closet). On item creation: "Where will I find this?" → multi-select from locations (Beverage Case, Cafe Counter, Cafe Pantry, …).
 - Counting is **per location, per item**: tap the item → type a quantity on a **numerals-only keyboard** → Enter → saved → **auto-advance to the next item**.
 
 ## Data model (D1)
+
 - `location` — `id`, `name`, `sort_order`, `active`.
 - `rack` — optional subdivision of a location: `id`, `location_id`, `name` (e.g. "Rack 2"), `sort_order`.
 - `shelf` — `id`, `location_id`, `rack_id` (null for locations without racks, like a beverage case), `name` (e.g. "Shelf 1 (top)"), `sort_order` (top to bottom).
@@ -32,9 +34,11 @@ Source: the user's requirements, 2026-10-06. Feature test: easy for volunteers, 
 - `stock_movement` — **append-only**, the ledger of stock that moves *between* counts: `id`, `item_id`, `location_id`, `delta` (signed, never 0), `kind` (`purchase` · `check_in` · `rebalance` · `cancel` · `found` · `markout`), `group_id` (ties the legs of one action together), `purchase_id` (for purchases), `reason` (required for `found`), `reviewed_at`/`reviewed_by` (Admin review of `found`), `by_user`, `at`, and void columns. A transfer is two rows (−n at the source, +n at the destination) in one `group_id`; a purchase is one row (+n at Undelivered).
 
 ## Balance per location (quantity items)
+
 `balance(item, location)` = the latest active count's quantity at that location (0 if never counted) **plus the sum of active movement deltas at that location after that count's time**. A count is the truth at its moment, so movements recorded *before* a count are absorbed by it. `current_stock(item)` = sum of balances over **all locations including Undelivered**, so a purchase immediately counts toward stock and the item stops showing as needed. Screens show "On hand 21 · plus 24 undelivered". "More than X" counts use X as the baseline (approximate). Balances are never stored, always derived (through `active_stock_count` and an `active_stock_movement` view). Level-measured items have no numeric balance: movements don't apply to them; checking one in sets its level to **Full** at the chosen location (a new case).
 
 ## Purchases, check-in, rebalance (user, 2026-10-06; prototype: `design/stock-flows.html`)
+
 1. **Buy (on the shopping list):** the check box becomes a **quantity**. Tap an item: the card offers one big button with the suggested amount ("Bought 27"), a keypad for a different number, and Save. This records a `purchase` (vendor = the vendor tab she is on) and a `+n` movement at Undelivered. Buying less than needed leaves the rest on the list automatically (the need is recomputed from stock including undelivered).
 2. **Check in deliveries (own screen; user, 2026-10-06):** every item with stock in Undelivered is listed with **three toggle buttons**: **Check In All** (everything goes to the item's backstock location; "Choose places" splits it, "8 here, 12 there"), **Still Undelivered** (the default; leave it), and **Partial Delivery** (enter how many arrived and where each went; the rest stays undelivered). One **Put away** button commits every item not left on Still Undelivered. It writes `−n` at Undelivered and `+n` at each destination (`check_in`). **"Not coming"** (inside Partial) clears the remainder (`cancel`) for short or canceled orders. **Over-delivery** (more than was undelivered) is allowed but needs a **written explanation**; the extra is recorded as found stock (below) tied to that check-in.
 3. **Rebalance (own screen):** moves stock between places. **The total never changes, and you can't rebalance more than is present.**
@@ -45,7 +49,9 @@ Source: the user's requirements, 2026-10-06. Feature test: easy for volunteers, 
 5. **Items need a backstock location:** `item_location.is_backstock` (0/1, at most one per item) marks the default source/destination.
 
 ## Found stock (stock with no source; user, 2026-10-06)
+
 Something turns up that no delivery or move explains (a bottle that fell behind the case, more arrived than were bought). Any person with `inventory.count` can **add it independently from a check-in**: **Add anyway** from the Rebalance "Not enough in the source" alert, or **Add found stock** on an item card.
+
 - **Required:** quantity (> 0), place, and a written **explanation** (5 to 300 characters). No explanation, no save.
 - Writes a `stock_movement` of kind `found` (`+n` at the place, with `reason`, `by_user`, `at`). It is voidable like any movement.
 - **Flagged for Admin review**: found stock appears in the Admin review queue (alongside notes) until an Admin chooses Acknowledge. It never blocks the volunteer.
@@ -53,18 +59,22 @@ Something turns up that no delivery or move explains (a bottle that fell behind 
 - A count is still the truth for a place: simply counting a place higher also raises it. "Found stock" exists for flows that otherwise keep the total constant (Rebalance, Check in) and for leaving a reason on the record.
 
 ## Markouts (end-of-shift waste; user, 2026-10-06)
+
 Perishable items (bagels, muffins, burrito and bowl servings) thrown out or given away so they don't expire are recorded as **markouts**.
+
 - `item.ask_markout` (0/1, Admin-set). When a volunteer saves a count of **0** on such an item in Quick Inventory, the card asks **"Did we mark any out to avoid expiration?"** with **No** (one tap) or a **quantity** (the item's number buttons or keypad) and an optional reason (Expiring · Gave away · Damaged, default Expiring). Also reachable any time from the item card ("Mark out…").
 - `markout` (append-only, voidable): `id`, `item_id`, `location_id`, `quantity` (> 0), `reason`, `count_id` (the count that prompted it; nullable), `by_user`, `at`. **When linked to a count (the normal case) it is informational**: the count of 0 already reflects the loss, so balances are not reduced twice. A **standalone** markout (no count) subtracts from the place's balance like a movement of `−n`.
 - **Admin > Reports:** markouts by item, place and week (cost can be added when prices exist; INIT-0007). Needs `admin.reports`.
 
 ## Who can do what (ADR-0005)
+
 - **General:** counts, Check in, Rebalance, found stock, markouts, and Reset/Undo of their **own** recent actions.
 - **Shopper:** shopping list and recording purchases (creates stock).
 - **Admin:** setup (items, locations, racks, shelves, vendors, bulk placement), voiding **anyone's** action, reviewing found stock and notes, reports (including markouts), users.
 Roles stack; abilities are the union. Anyone signed in can read stock levels and shopping needs. Wherever these docs earlier say "Manager/Admin", read it as the **Admin** role (Kristyn holds General + Shopper + Admin).
 
 ## Shopping lists (derived, not stored)
+
 - An item **needs replacing** when `current_stock < par_level`, where `current_stock` already includes Undelivered (so a purchase removes the need at once). Suggested quantity = `par_level − current_stock`. Volunteers can also tap **"We're out / low"** on any item to force it onto the list.
 - **Store filter is a dropdown, not pills** (user, 2026-10-06): a native select at the top of the list showing each store with its item count ("Fred Meyer (2)"); scales to many stores and works well one-handed. The last store chosen is remembered per device.
 - **View by vendor:** shows every needing item that has that vendor in `item_vendor`, so standing in Fred Meyer shows *everything she could get there*. An item appears under each of its vendors and is marked "also at: Costco.com, Safeway"; preferred-vendor items sort first.
@@ -72,6 +82,7 @@ Roles stack; abilities are the union. Anyone signed in can read stock levels and
 - Vendor view is a first-class screen: a vendor picker at the top (one tap), big check boxes, works on a phone in a store aisle.
 
 ### Adding by hand: more quantity, catalog items, new items (user, 2026-10-06; prototype `design/stock-flows.html`)
+
 - **More of what is listed:** on an item's card, "Need more than 27? Add to the list" (+1, +2, +6, +12, or any number). The list quantity becomes the automatic shortfall **plus** what was added by hand, shown as "Need 33 · 6 added by hand". The big **"Bought 33"** button follows.
 - **"+" in the header:** opens a **catalog picker** (search, each row shows stock and "On the list"). Tap an item, then one tap on a quantity (1, 2, 3, 4, 5, 6, 12, 24) or type another number. An item that isn't under par appears as "Want 3".
 - **Vendor tie:** an item added by hand shows on the vendor tab it was added from (even if it isn't normally bought there), and buying it records that vendor. It does not add that vendor to the item permanently.
@@ -80,7 +91,9 @@ Roles stack; abilities are the union. Anyone signed in can read stock levels and
 - `list_quantity(item) = max(0, par − current_stock) + Σ open requests`.
 
 ## Variants (sizes and packages of one item; user, 2026-10-06; numbers pending)
+
 One item can come in several **variants** (Gallon / Half Gallon, Sleeve / Case, Pack / Each). **Not separate items**: the same item, tracked as separate variants (user, 2026-10-06). Most items have a single implicit variant and look exactly as before.
+
 - **Base unit and conversion.** Each item has a **base unit** (the unit its par level is measured in). Each variant is defined as "equals N base units" (Half Gallon = 0.5 gallon; Case = a number of sleeves). Conversion feeds **totals, par, need and suggestions only**; there is no recipe or unit engine.
 - **Count by variant.** Volunteers count what they see: "2 gallons, 3 half gallons". Stock is kept per (item, place, variant); an item's current stock is the sum converted to base units. Mixed inventory just works; zero variants are skipped. Quick Inventory shows the **preferred count variant's** buttons first and small rows for the others.
 - **Preferences.** `preferred_to_buy` and `preferred_to_count` are set per item and may differ (cups: buy Case, count Sleeve). We prefer Gallon but can pivot at any time.
@@ -92,14 +105,18 @@ One item can come in several **variants** (Gallon / Half Gallon, Sleeve / Case, 
 - **Import:** `data/item-import-draft.csv` (66 items, 13 with variants) and `data/item-variants-draft.csv`. Unknown conversions (cups and lids per sleeve and sleeves per case, carriers per pack, slices per loaf) are blank for the user to fill.
 
 ## Measurement methods
+
 Set per item at creation (Manager/Admin), changeable later; history keeps what was recorded.
+
 - **`whole` (default):** whole numbers, numerals-only keypad.
 - **`decimal`:** allows fractions (e.g. 0.5 bag); the keypad includes a decimal point.
 - **`level`:** fullness buttons, see below.
 - **`in_quick_inventory` checkbox:** unchecked items are never in the routine pass (still countable from the item screen, and still shown on shopping lists).
 
 ## Quick buttons (user decision, 2026-10-06; layout: option A "Guided card")
+
 Fewer taps: instead of a keypad, a `whole` item shows **number buttons sized to that item**: `quick_max = 6` for milks, `12` for cups and lids, `24` for bottled beverages. Set per item by the Manager/Admin; `quick_max` blank means keypad.
+
 - Buttons: **None** (0), **1 … quick_max**, and **More than quick_max**. **None** and **More than** sit **below** the numbers (user decision) in a row **pinned to the bottom of the card**, so on a 24-button item the numbers scroll above them and these two are never hidden. One tap saves and auto-advances (no Save button).
 - **"More than X"** stores `quantity = X` with `is_minimum = 1`. Displayed as "More than 6", counted as X in totals and **always treated as comfortably stocked** (see the rule below).
 - A small **"Enter a number instead"** link switches that one entry to the keypad (exact count, no `is_minimum`). The "Is that right?" typo guard applies to keypad entries only; a deliberate button tap is trusted, and Undo covers slips.
@@ -107,17 +124,22 @@ Fewer taps: instead of a keypad, a `whole` item shows **number buttons sized to 
 - Order of the count card by `measurement_method`: `level` → fullness buttons; `whole` with `quick_max` → number buttons; `whole` without it, and `decimal` → numerals-only keypad (decimal key for `decimal`).
 
 ## Level measurement (for case-style items)
+
 Some items aren't worth counting: one case of cream cheese packets, a bulk bag, a jug. We need to know **when it's getting low**, not how many.
+
 - The count card shows four big buttons instead of a keypad: **Over half · Under half · Low · Out**. One tap saves and advances (the fastest action in the app). **Full** is offered too, for "just opened a new case". A small **"Enter a number"** link on every level card switches to the keypad for that one entry (the number is stored as a quantity).
 - **Shopping rule for level items:** needs replacing when the latest reading is **Low** or **Out** (a per-item threshold, default `low`; a Manager can raise it to `under_half` for items with long lead times). A typed quantity on a level item is compared to `par_level` if one is set.
 - **Open case + sealed cases (user, 2026-10-06):** a level item holds two things per place: the **open (partial) case**, read as a fullness level or a typed quantity (for example "running low", or 37 packets), and **sealed cases** (a whole number, usually 0 or 1). **Check in** of a level item adds sealed cases (default 1), or sets the open case to **Full** if nothing is open. Tapping **"Opened a new case"** on the card sets the open case to Full and subtracts one sealed case (if any). **Shopping rule:** a level item needs replacing only when the open case is at or below its threshold **and no sealed case remains**. Data: `stock_count.sealed` (integer ≥ 0) saved with level counts; between counts, sealed changes are `stock_movement` rows whose `delta` is in cases.
 - **Multiple locations:** each location has its own reading; a level item needs replacing only if *every* location is at/below the threshold (backstock Full + counter Low means refill the counter, not shop).
 
 ## Walking order (location → rack → shelf)
+
 Quick Inventory lists a location's items in the order a person walks it: **rack** (by `sort_order`), then **shelf top to bottom**, then `position`, then name. Group headers show "Rack 2 · Shelf 1 (top)" and a rack/shelf jump list lets a volunteer start mid-room. Auto-advance follows the same order. Items placed in a location with **no shelf set** are grouped last under "Unplaced" and flagged to the Manager so the order can be fixed. Racks and shelves are optional: a small location can use none.
 
 ## Bulk placement (admin)
+
 Entering racks and shelves item by item would be the biggest setup chore, so the admin side supports **bulk assignment** (user request, 2026-10-06):
+
 - **Items screen (desktop-first, works on a phone):** search/filter (by name, current location, vendor, "Unplaced"), tick items or **Select all in this view**, then **Assign to…** a location → rack → shelf (new racks/shelves can be created inline in the picker).
 - **Add vs. Move:** for a selected item already in that location the shelf is updated; for one not in it, **Add** creates a new placement (an item may live in several locations) while **Move** replaces its existing placement in the source location. The dialog states the counts first ("12 items, 3 moved, 9 added") and confirms before saving.
 - **Shelf screen, reverse direction:** open a shelf, tick the items that belong on it from a searchable list ("Add items here"), so someone standing in front of Rack 1 can fill it quickly.
@@ -125,7 +147,9 @@ Entering racks and shelves item by item would be the biggest setup chore, so the
 - **Safety:** a bulk change is one D1 batch (all or nothing) with a one-tap **Undo** right after; placements are not history-bearing (counts are), so changing a shelf never touches past counts.
 
 ## Reset (remove a count completely)
+
 User requirement (2026-10-06): a mistaken count must be removable so that it **looks as if nobody counted or verified that item at all**. Changing the number back is not acceptable, because it would record a count that never happened.
+
 - **Where:** on the count card of any item that has a count in this pass, a **"Reset this count"** button (visible via Back, or by tapping the item in the list). One confirm step ("Remove this count completely?"), then the item returns to uncounted.
 - **What it does:** **voids** the latest active `stock_count` for that item and location (sets `voided_at/by`). Every normal view and calculation then behaves as if it never existed: "last counted" and current stock revert to the previous real count, and the item shows as uncounted in the pass. A second reset steps back to the one before.
 - **Undo toast = the same operation:** the "Saved…Undo" tap voids the count rather than adding a correcting one.
@@ -135,7 +159,9 @@ User requirement (2026-10-06): a mistaken count must be removable so that it **l
 - A **skip** isn't a record, so there is nothing to reset.
 
 ## Shelf map (admin; user, 2026-10-06; prototype `design/shelf-map.html`)
+
 A location view that mirrors the room: an **Unplaced** tray, then a card per **rack**, each **shelf** a **horizontally scrolling row** of item tiles (location from a dropdown).
+
 - **Scrolling is the default** (user, 2026-10-06). In normal mode nothing can be dragged or moved by accident: swipe or scroll a shelf freely; each shelf header has **‹ ›** buttons for mouse users. No drag handles are shown.
 - **An intentional "Rearrange" button** switches the screen into editing (it becomes **Done**, with a banner). In Rearrange mode, scrolling still works, and there are two ways to move things:
   1. **Drag** a tile by its handle (mouse or touch). The shelf autoscrolls near its edges and the page near the top and bottom; an insertion bar shows the spot; Escape cancels.
@@ -145,6 +171,7 @@ A location view that mirrors the room: an **Unplaced** tray, then a card per **r
 - **Verified in a desktop browser:** default mode is inert (drag does nothing, arrows scroll, press-and-hold works); Rearrange: handles appear, tap-to-place (between tiles, within a shelf, undo, cancel by tap and Escape), mouse drag, press-and-hold without picking up, Done restores normal mode. **Verified in an emulated phone:** tap-to-pick and tap-to-place, and press-and-hold with Move to. **Not confirmed:** finger drag by the handle (the test tool's browser canceled the gesture for a reason I couldn't isolate); tap-to-place is the designed touch path and does not depend on it.
 
 ## Quick Inventory behavior
+
 1. Pick a **location** (big list/tabs, each showing "x of y counted" and when it was last done).
 2. Items for that location (only those with `in_quick_inventory` on) appear in walking order. Tapping one opens a **count card**: item name, unit, last count as a hint ("last: 6 · 3 days ago"), and a numeric input.
 3. **Every count card shows "Last update:"** with the quantity (or level), the **date and time**, and **who recorded it** (display name), e.g. "4 bags · Saturday · Maria". **Date display rule (user, 2026-10-06), by calendar days ago in the cafe's time zone (America/Los_Angeles):** today → **"Today 10:35 AM"** (time only on the same day); 1 day → **"Yesterday"**; 2–6 days → the full day name (**"Sunday"**); 7+ days → short day and date (**"Wed 9/24"**, with a two-digit year added only if it is a different year, e.g. "Wed 9/24/25"). Implemented once in a shared `formatWhen(date, now)` function with unit tests; the stored value is always ISO-8601 UTC. It reads the latest *active* count (voided counts excluded), so after a Reset it reverts to the previous real update. The same line appears in the Quick Inventory list rows. The typo guard compares against this value.
@@ -154,6 +181,7 @@ A location view that mirrors the room: an **Unplaced** tray, then a card per **r
 7. A saved count shows a brief **Undo**.
 
 ## Decisions (user, 2026-10-06)
+
 - Par level is a standard item field. Level-mode items may leave it blank.
 - Quick Inventory membership is a per-item checkbox (not every item).
 - Measurement method is per item; default whole numbers.
@@ -163,6 +191,7 @@ A location view that mirrors the room: an **Unplaced** tray, then a card per **r
 - Whether level items appear on every pass, and whether they may span several locations: **decide when needed** (no schema impact either way).
 
 ## Open questions
+
 - Level items: is one sealed case the usual maximum, or can several be stored? Default: any number, shown as a whole number.
 - Variants: the conversion numbers (see Import above). Vendor-specific sizes and prices are still not modeled (`item_vendor` can be extended later).
 - Pacific time (America/Los_Angeles), **DST-aware**, for every date and time shown or scheduled; stored in UTC.

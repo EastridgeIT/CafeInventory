@@ -1,9 +1,6 @@
 ---
-status: active
 read-when: Setting up a machine to work on Cafe Inventory, running it, running its checks, cutting a release, deploying, or running a production procedure.
 applies-to: ["package.json", "wrangler.jsonc", "scripts/**", "migrations/**", "build-info.json", "CHANGELOG.md", ".githooks/**"]
-related: [areas/hosting-and-deployment.md, how-we-build.md, ../decisions/0002-host-on-cloudflare.md]
-updated: 2026-12-13
 ---
 
 # Develop and deploy
@@ -38,8 +35,8 @@ an admin exists). `npm run import:items` loads the item list from `data/`.
 
 - `npm test`: Vitest in the Workers runtime (the fast check).
 - `npm run typecheck`: `tsc -b`. `npm run build`: typecheck plus the Vite build.
-- Canon checks, from `tools/canon/`: `node tools/canon/check.mjs` (rules, canon, secret scan and the rest), or one at a time:
-  `node tools/canon/lint-rules.mjs`, `node tools/canon/lint-canon.mjs`, `node tools/canon/secret-scan.mjs`, `node tools/canon/lint-tokens.mjs`.
+- The project base's checks, from `rules/checks/`: `node rules/checks/check.mjs` (docs, tokens, secrets, releases and the rest), or one at a time:
+  `node scripts/lint-register.mjs`, `node rules/checks/lint-docs.mjs`, `node rules/checks/secret-scan.mjs`, `node rules/checks/lint-tokens.mjs`.
 - `npm install` sets git to use `.githooks/`: the commit-message hook refuses a commit that changes the product without a
   `Release-note:` line (F-REL-006). Without npm, run `git config core.hooksPath .githooks` once.
 
@@ -47,12 +44,12 @@ an admin exists). `npm run import:items` loads the item list from `data/`.
 
 `build-info.json` holds the version and build (F-REL-001); `CHANGELOG.md` holds each release. Every landing carries a
 `Release-note:` line (`Release-note: none` when users see no change). The number, version and entry are set by
-`node tools/canon/gateway/number.mjs` and checked by `check-version.mjs`, `check-release-notes.mjs` and `check-changelog.mjs` in
-`tools/canon/gateway/`.
+`node rules/checks/gateway/number.mjs` and checked by `check-version.mjs`, `check-release-notes.mjs` and `check-changelog.mjs` in
+`rules/checks/gateway/`.
 
 ## Deploy
 
-Production is a Cloudflare Worker `cafe-inventory` with the D1 database `cafe-inventory`, at https://inventory.jammin.cafe
+Production is a Cloudflare Worker `cafe-inventory` with the D1 database `cafe-inventory`, at <https://inventory.jammin.cafe>
 (`wrangler.jsonc`). The repository has no CI workflow: deploys run from a machine. Deploying changes what the cafe's volunteers
 use: it waits for the owner's yes.
 

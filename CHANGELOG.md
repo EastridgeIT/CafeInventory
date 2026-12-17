@@ -10,6 +10,13 @@ Category tags: `UX · Frontend · Backend · Database · API · Integrations · 
 
 ---
 
+## v0.1.1 — build 261217001 — 2026-12-17T01:30:00Z
+
+### Changed
+- [Infra] The project's checks run from its own pinned copy of the project base (`rules/checks`) and on GitHub on every push to main, replacing the kit copy.
+
+---
+
 ## v0.1 — build 26110001 — 2026-11-13T17:40:00Z
 
 ### Changed

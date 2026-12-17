@@ -14,6 +14,10 @@
     "cf-typegen": "wrangler types worker/worker-configuration.d.ts",
     "db:migrate:local": "wrangler d1 migrations apply cafe-inventory --local",
     "db:migrate:remote": "wrangler d1 migrations apply cafe-inventory --remote",
+    "scan:secrets": "node rules/checks/secret-scan.mjs",
+    "lint:register": "node scripts/lint-register.mjs",
+    "lint:docs": "node rules/checks/lint-docs.mjs",
+    "lint:tokens": "node rules/checks/lint-tokens.mjs",
     "seed:admin": "node scripts/seed-admin.ts",
     "import:items": "node scripts/import-items.ts"
   },

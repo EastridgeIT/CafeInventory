@@ -10,6 +10,7 @@ updated: 2026-10-06
 Source: user, 2026-10-06. Nothing is built yet.
 
 ## Requirements (as stated)
+
 - Item cards (Quick Inventory first; also shopping, check-in, rebalance) have **Add a note**.
 - The note **saves whether or not the inventory is updated or the item is skipped**.
 - A note stays **visible and editable by its author for 12 hours**. Then it is **locked and removed from the card**.
@@ -17,6 +18,7 @@ Source: user, 2026-10-06. Nothing is built yet.
 - **Note history is retained in admin.**
 
 ## Rules
+
 - **Independent of the count.** A note is its own record. Saving a count, skipping, Reset/Undo of a count, or leaving the card never creates, changes or deletes a note. A typed note is **saved automatically** when the volunteer saves a count, taps a number or level button, skips, goes Back, or leaves the card, so it is never lost; there is also an explicit **Save note** button.
 - **On the card (active):** not withdrawn, not acknowledged, and less than **12 hours since it was created** (the clock starts at creation, not at the last edit). Anyone looking at that item's card sees active notes with the author and time; **only the author can edit or remove their own** (confirmed by the user, 2026-10-06: visible to everyone so the next person sees "carton leaking"). Admins never edit someone else's words.
 - **Editing** replaces the text and adds a revision; the card shows "edited". **Remove** withdraws the note from the card; it stays in history.
@@ -25,17 +27,21 @@ Source: user, 2026-10-06. Nothing is built yet.
 - 1 to 500 characters, plain text only (escaped everywhere), attributed to the signed-in person.
 
 ## Data (D1)
+
 - `item_note`: `id`, `item_id`, `location_id` (nullable), `source` (`count` · `shopping` · `check_in` · `rebalance`), `card_action` (what the person did on that card: `counted` · `skipped` · `none` · `moved` · `bought`), `body`, `author_id`, `created_at`, `edited_at`, `withdrawn_at`, `acknowledged_at`, `acknowledged_by`. (No comment goes back to the author: user, 2026-10-06.)
 - `item_note_revision`: `id`, `note_id`, `body`, `edited_by`, `edited_at` (the first revision is the original text). Never deleted.
 - "Active on a card" is derived (`withdrawn_at IS NULL AND acknowledged_at IS NULL AND now < created_at + 12 h`), not stored, so it can't go stale.
 
 ## Admin > Notes
+
 - **Needs review** (default): unacknowledged notes, newest first, expired ones included and marked. Each row: item, location, author, when, the text, what the author did on that card ("counted 5 bags", "skipped"), **Acknowledge** (no comment) and "Acknowledge all for this item".
 - **History:** every note with its revisions, status (active · expired · withdrawn · acknowledged by X at Y), filters by item, location, person, date, status. Retained indefinitely.
 - A badge on the Admin home shows how many notes need review.
 
 ## Permissions (additions to ADR-0005)
+
 `notes.add` (General and Shopper roles). `admin.notes` (Admin role): review, acknowledge, history.
 
 ## Decisions
+
 Confirmed (user, 2026-10-06): notes are visible to everyone on the card and editable only by the author; Acknowledge carries no comment. Not needed: admin alerts for notes, note tags. Found-stock records (stock-counting.md) use the same Admin review queue.

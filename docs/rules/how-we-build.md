@@ -1,8 +1,5 @@
 ---
-status: active
 read-when: Before writing, testing or releasing any code.
-related: [design-rules.md, naming-lexicon.md, areas/hosting-and-deployment.md, ../decisions/0003-stack.md, register/README.md]
-updated: 2026-11-13
 ---
 
 # How we build
@@ -18,7 +15,7 @@ plain-SQL migrations and no ORM. Language is strict TypeScript; the package mana
 ## Commands
 
 | Command | What it does |
-|---|---|
+| --- | --- |
 | `npm run dev` | Local dev with a local D1 |
 | `npm test` | Vitest in the Workers runtime (the fast check) |
 | `npm run typecheck` | `tsc -b` |
@@ -33,7 +30,7 @@ Production deploys and secrets are in `areas/hosting-and-deployment.md`.
 ## Where code lives
 
 | Path | Holds |
-|---|---|
+| --- | --- |
 | `src/` | React screens, `styles.css`, the menu (`nav.ts`, `Nav.tsx`) |
 | `public/`, `index.html` | The installable app shell (manifest, icon) |
 | `worker/` | The Hono API, sign-in, permissions, the catalog |

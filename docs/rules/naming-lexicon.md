@@ -1,8 +1,5 @@
 ---
-status: active
 read-when: Naming anything in code, database, API, or UI.
-related: [areas/auth-and-users.md]
-updated: 2026-10-06
 ---
 
 # Naming lexicon (ubiquitous language)
@@ -12,7 +9,7 @@ updated: 2026-10-06
 ## Canonical terms
 
 | Concept | Default label (`key`) | Notes / avoid |
-|---|---|---|
+| --- | --- | --- |
 | A person who can sign in | **User** (`user`) | Avoid "account", "member", "staff". Role is an attribute, not a separate entity. |
 | Role: update inventory from what is available | **General** (`general`) | Counts, check in, rebalance. Roles stack; never call a person "a general". |
 | Role: use the shopping list, record purchases | **Shopper** (`shopper`) | Creates stock. |
@@ -57,7 +54,9 @@ updated: 2026-10-06
 > Fill this table as the domain model solidifies. Terms that are easy to conflate should carry an explicit "never interchange" note.
 
 ## Identity rule
+
 Everything is identified internally by **opaque, stable IDs** (e.g. UUIDv7/ULID), never by a user-chosen name. Names/labels are mutable attributes. This is what makes rename, re-parent, and swap-upgrade safe.
 
 ## Canonical keys, not display strings
+
 Code/DB/API reference stable **canonical keys**, never display strings. If the product needs tenant-renamable labels or i18n, resolve keys → labels through a terminology layer (record that as an ADR). Building this from day one keeps every user-facing string swappable.

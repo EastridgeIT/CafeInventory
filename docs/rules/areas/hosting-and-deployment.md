@@ -48,17 +48,21 @@ direnv exec . npm run db:migrate:remote   # apply migrations to production D1
 npm run dev                               # local dev (local D1 via miniflare)
 npm test                                  # Vitest in the Workers runtime
 ```
+
 After changing `wrangler.jsonc` bindings, run `npm run cf-typegen`. Keep `compatibility_date` no newer than the bundled workerd supports, or `npm test` fails to start (hit on 2026-10-06 with 2026-09-15; 2026-08-22 works).
 
 ### Secrets and first admin
+
 - `PIN_PEPPER`: generated locally into `.dev.vars` (gitignored, `chmod 600`) and uploaded with `sed -n 's/^PIN_PEPPER=//p' .dev.vars | direnv exec . npx wrangler secret put PIN_PEPPER`. **Keep a copy in the password manager**: Cloudflare will not show a secret again, and losing it means every PIN must be reset. Rotating it also invalidates every PIN.
 - Production migrations applied 2026-10-06 (`0001`, `0002`). Apply later ones with `npm run db:migrate:remote`.
 - **First admin:** `direnv exec . npm run seed:admin -- --remote` in an interactive terminal. It prompts for a name and a hidden PIN, and sends only a salted hash. It does nothing if an admin already exists.
 
 ### Email DNS (done 2026-10-06)
+
 Three DNS-only CNAMEs for SMTP2GO sender verification were added to the `jammin.cafe` zone through the API token: `em959675` → `return.smtp2go.net` (return path), `s959675._domainkey` → `dkim.smtp2go.net` (DKIM), `maillink` → `track.smtp2go.net` (tracking domain). Keep them DNS only (not proxied). Verification is completed with the Verify button in SMTP2GO.
 
 ### Email (secret set and tested 2026-10-06; sending not built yet)
+
 A test message from `inventory@jammin.cafe` to `mail@mattorr.me` was accepted by SMTP2GO (`succeeded: 1`), so the verified sender domain and key work. Inbox delivery is confirmed by the user, not by the API.
 SMTP2GO via its HTTPS API: `POST https://api.smtp2go.com/v3/email/send`, key in the `X-Smtp2go-Api-Key` header, JSON with `sender`, `to` (array), `subject`, `text_body`/`html_body`; success is HTTP 200 with `data.succeeded`, failure is HTTP 400 with `error_code` and `error`. Worker secret `SMTP2GO_API_KEY` is uploaded (value also in `.dev.vars`, set like `PIN_PEPPER`). Sender domain `jammin.cafe` verified with DNS records added through the Cloudflare API token. Details: `scheduling-and-notifications.md`.
 

@@ -1,3 +1,0 @@
-#!/bin/sh
-# A commit that changes the product carries a Release-note: line (F-REL-006); the check reads the staged files and the message.
-exec node tools/canon/gateway/check-release-notes.mjs --message "$1"

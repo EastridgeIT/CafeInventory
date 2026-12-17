@@ -11,9 +11,11 @@ updated: 2026-11-13
 **Related:** `0002-host-on-cloudflare.md`, `0004-pin-login.md`, `docs/rules/areas/hosting-and-deployment.md`
 
 ## Context
+
 Cafe Inventory runs on Cloudflare (ADR-0002). Volunteers mostly use phones at the counter or in the stockroom; the Cafe Manager also works at a desktop (reorder lists, reports). The UI must be **mobile-first but clean on desktop**. Volunteer count is small, and data is relational (items, counts, deliveries, users). Few dependencies and low upkeep matter more than raw flexibility.
 
 ## Decision
+
 - **One Worker serves everything:** the API (under `/api/*`) and the built frontend as static assets. One deploy, one domain (`inventory.jammin.cafe`), no CORS.
 - **Language:** TypeScript (strict) throughout.
 - **API:** [Hono](https://hono.dev) running on Workers, with request validation via `zod`.
@@ -23,6 +25,7 @@ Cafe Inventory runs on Cloudflare (ADR-0002). Volunteers mostly use phones at th
 - **Package manager:** npm.
 
 ## Consequences
+
 - (+) Single deploy unit and a single codebase language; the free tier covers the expected load.
 - (+) React has the broadest ecosystem and the most help available; Hono is small and built for Workers.
 - (+) Plain SQL keeps the schema transparent and avoids ORM churn.
@@ -31,6 +34,7 @@ Cafe Inventory runs on Cloudflare (ADR-0002). Volunteers mostly use phones at th
 - (−) An SPA means more JavaScript on old phones than a server-rendered page would ship. Keep the bundle lean.
 
 ## Alternatives considered
+
 - **Server-rendered (Hono JSX + htmx)** — lighter on phones, but awkward for interactive count screens and any future offline mode.
 - **Svelte/SvelteKit** — smaller bundles, but a smaller ecosystem; React's familiarity wins for a long-lived volunteer project.
 - **Drizzle ORM** — typed queries, but an extra layer and an extra migration tool to keep in sync. Revisit if hand-written queries become painful.

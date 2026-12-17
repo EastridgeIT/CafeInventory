@@ -1,0 +1,9 @@
+{
+  "docs": {
+    "dirs": ["docs/rules", "docs/decisions", "rules"],
+    "skip": ["^docs/decisions/log\\.md$"]
+  },
+  "language": {
+    "spelling": "en-US"
+  }
+}
